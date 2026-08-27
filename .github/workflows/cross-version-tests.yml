@@ -50,9 +50,9 @@ jobs:
         with:
           repository: ${{ github.event.inputs.repository }}
           ref: ${{ github.event.inputs.ref }}
-      - uses: actions/setup-python@v3
+      - uses: actions/setup-python@v4
         with:
-          python-version: "3.7"
+          python-version: "3.8"
       - name: Install dependencies
         run: |
           pip install packaging requests pyyaml pytest
@@ -125,7 +125,7 @@ jobs:
           then
             python_version=3.8
           else
-            python_version=3.7
+            python_version=3.8
           fi
           echo "::set-output name=version::$python_version"
       - uses: ./.github/actions/setup-python
